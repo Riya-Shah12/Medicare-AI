@@ -1,6 +1,6 @@
 # 🏥 Medicare AI — AI Health Assistant
 
-A production-ready AI healthcare system with disease prediction, doctor verification, and prescription management.
+An AI-powered healthcare assistant featuring disease prediction, doctor verification, and prescription management.
 
 ## 🛠️ Tech Stack
 - **Backend:** Python, FastAPI, PyTorch, Transformers (DistilBERT)
@@ -35,7 +35,9 @@ project/
 │
 └── frontend/
     └── lib/
-        ├── main.dart
+        ├── main_patient.dart
+        ├── main_doctor.dart
+        ├── main_admin.dart
         ├── config/                # Theme, routes, app config
         ├── providers/             # Auth state management
         ├── services/              # API service layer
@@ -53,18 +55,21 @@ project/
 1. Create a project at [supabase.com](https://supabase.com)
 2. Copy your **Project URL**, **anon key**, and **service role key**
 3. Go to SQL Editor → Run the contents of `backend/supabase_schema.sql`
-4. Go to Storage → Create bucket named `prescriptions` (public access)
+4. Go to Storage → Create a private Storage bucket named prescriptions and configure appropriate access policies.
 5. Enable Email/Password auth in Authentication settings
 
 ### Step 2: Backend Setup
 ```bash
 cd backend
 
+
+
 # Create .env with your credentials
 # SUPABASE_URL=https://xxx.supabase.co
 # SUPABASE_KEY=your_anon_key
 # SUPABASE_SERVICE_KEY=your_service_role_key
-
+python -m venv venv
+venv\Scripts\activate
 pip install -r requirements.txt
 python seed_data.py     # Seeds 1 admin, 3 doctors, 5 patients
 python main.py          # Starts at http://0.0.0.0:8000
@@ -83,16 +88,6 @@ flutter run -d chrome    # Web (for doctor/admin panels)
 
 ---
 
-## 👤 Pre-seeded Users
-
-| Role    | Email                   | Password      |
-|---------|-------------------------|---------------|
-| Admin   | admin@medicare.ai       | Medicare@123  |
-| Doctor  | dr.sharma@medicare.ai   | Medicare@123  |
-| Doctor  | dr.patel@medicare.ai    | Medicare@123  |
-| Doctor  | dr.khan@medicare.ai     | Medicare@123  |
-| Patient | rahul@gmail.com         | Medicare@123  |
-| Patient | sneha@gmail.com         | Medicare@123  |
 
 > ⚠️ Doctors must be verified by admin before they can login.
 
