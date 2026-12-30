@@ -47,6 +47,28 @@ project/
             └── admin/             # 3 admin screens
 ```
 
+
+
+## 📊 System Architecture & Output
+
+### System Architecture
+
+The following diagram illustrates the overall architecture of Medicare AI.
+
+![Medicare AI System Architecture](Diagrams)
+
+### Application Outputs
+
+The following screenshots demonstrate the application's interface and functionality across different user roles.
+
+#### 1. Patient Interface
+![Patient Output](Diagrams/patient_output)
+
+#### 2. Doctor Interface
+![Doctor Output](Diagrams/doctor_output)
+
+#### 3. Admin Interface
+![Admin Output](Diagrams/admin_output)
 ---
 
 ## 🚀 Setup Guide
